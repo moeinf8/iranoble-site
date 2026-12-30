@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نوبل | نرم‌افزار مدیریت دفتر حقوقی</title>
+<meta name="description" content="نوبل نرم‌افزار فارسی مدیریت دفتر حقوقی است: پرونده، ابلاغیه و مهلت، تقویم، موکل و تعارض منافع، بایگانی اسناد، بانک قوانین، قالب لایحه و امور مالی.">
+<style>
+  :root{
+    --navy:#1c2b3a; --navy2:#2a3f55; --gold:#b08d57; --gold-soft:#f3ead9;
+    --ink:#1f2933; --muted:#5b6876; --line:#e3e7ec; --bg:#f7f8fa; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.9;font-size:16px}
+  a{color:inherit}
+  .wrap{width:min(1100px,92%);margin:0 auto}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--navy);font-size:20px}
+  .mark{width:36px;height:36px;border-radius:10px;background:var(--navy);display:grid;place-items:center;color:var(--gold)}
+  nav a{margin-inline-start:18px;text-decoration:none;color:var(--muted);font-size:15px}
+  nav a:hover{color:var(--navy)}
+  .btn{display:inline-block;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--navy);color:var(--navy);background:transparent}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy2)}
+  .btn.ghost:hover{background:var(--gold-soft)}
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:88px 0 80px}
+  .hero h1{font-size:40px;line-height:1.5;margin:0 0 16px;font-weight:800}
+  .hero p.lead{font-size:18px;color:#d9e1ea;max-width:640px;margin:0 0 28px}
+  .hero .btn.ghost{color:#fff;border-color:#fff}
+  .hero .btn.ghost:hover{background:rgba(255,255,255,.1)}
+  .hero .btn.primary{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .hero .btn.primary:hover{background:#c39e68}
+  .tag{display:inline-block;background:rgba(176,141,87,.18);color:#e9d7b5;padding:4px 12px;border-radius:999px;font-size:14px;margin-bottom:18px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  section{padding:80px 0}
+  section.alt{background:var(--bg)}
+  h2{font-size:30px;color:var(--navy);margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 40px;max-width:680px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .ico{width:40px;height:40px;border-radius:10px;background:var(--gold-soft);color:var(--navy);display:grid;place-items:center;margin-bottom:14px;font-weight:800}
+  .steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .step{position:relative;padding:22px 22px 22px 22px;border-right:3px solid var(--gold);background:var(--white)}
+  .step b{display:block;color:var(--gold);font-size:14px;margin-bottom:6px}
+  .roles{display:flex;flex-wrap:wrap;gap:10px}
+  .roles span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;background:var(--white)}
+  .note{margin-top:22px;color:var(--muted);font-size:14px}
+  .calc{display:grid;gap:24px;grid-template-columns:1fr 1fr;align-items:center}
+  @media(max-width:800px){.calc{grid-template-columns:1fr}}
+  ul.check{list-style:none;padding:0;margin:0}
+  ul.check li{padding:8px 0 8px 28px;position:relative;border-bottom:1px dashed var(--line)}
+  ul.check li:before{content:"✓";position:absolute;right:0;color:var(--gold);font-weight:800}
+  .plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .plan{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--white)}
+  .plan h3{margin:0;color:var(--navy)}
+  .plan .price{font-size:15px;color:var(--muted);margin:10px 0 16px}
+  .soon{display:inline-block;font-size:13px;background:var(--gold-soft);color:var(--navy);border-radius:6px;padding:2px 10px;margin-inline-start:6px}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+  details p{color:var(--muted);margin:10px 0 0}
+  .contact{background:var(--navy);color:#fff;border-radius:18px;padding:44px;text-align:center}
+  .contact p{color:#d9e1ea}
+  .contact .btn.primary{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  footer{padding:34px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  footer .links a{margin-inline-start:16px;text-decoration:none}
+  footer .links a:hover{color:var(--navy)}
+  @media(max-width:720px){
+    .hero h1{font-size:30px}
+    h2{font-size:24px}
+    nav{display:none}
+    section{padding:60px 0}
+    .contact{padding:30px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" id="top"><span class="mark" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg>
+    </span>نوبل</a>
+    <nav>
+      <a href="#features">امکانات</a>
+      <a href="#roles">کاربران</a>
+      <a href="#library">بانک قوانین</a>
+      <a href="#pricing">تعرفه</a>
+      <a href="#faq">پرسش‌ها</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <div class="actions">
+      <!-- بعد از استقرار روی app.iranoble.com این نشانی را عوض کنید -->
+      <a class="btn ghost" href="https://legal-office-fa-pilot.onrender.com" rel="noopener">ورود به نوبل</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">برای وکلا و دفاتر حقوقی ایران</span>
+    <h1>دفتر حقوقی‌تان را در یک جا مدیریت کنید</h1>
+    <p class="lead">پرونده‌ها، ابلاغیه‌ها و مهلت‌ها، تقویم جلسه‌ها، موکلان و تعارض منافع، اسناد و نسخه‌های آن‌ها، بانک قوانین، قالب لایحه و امور مالی، همه با رابط فارسی و راست‌چین.</p>
+    <div class="actions">
+      <a class="btn primary" href="#contact">درخواست دسترسی</a>
+      <a class="btn ghost" href="#features">امکانات نوبل</a>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>امکانات اصلی</h2>
+    <p class="sub">هر بخش نرم‌افزار برای کار روزانه یک دفتر حقوقی ساخته شده است.</p>
+    <div class="grid">
+      <article class="card"><div class="ico">پ</div><h3>پرونده‌ها</h3><p>ثبت پرونده پیش از دریافت شماره قضایی، ثبت شماره قضایی بعداً، مراحل رسیدگی از دادسرا تا اجرای احکام و تاریخچه هر تغییر.</p></article>
+      <article class="card"><div class="ico">ا</div><h3>ابلاغیه و وظیفه</h3><p>ثبت ابلاغیه، دادنامه و اخطاریه با فایل PDF، ساخت جلسه یا مهلت از روی همان سند و پیگیری وظیفه‌ها تا تکمیل.</p></article>
+      <article class="card"><div class="ico">ت</div><h3>تقویم و مهلت‌ها</h3><p>جلسه‌ها و مهلت‌ها با تاریخ شمسی و زمان تهران، فیلتر بر اساس وکیل، نوع رویداد و وضعیت.</p></article>
+      <article class="card"><div class="ico">م</div><h3>موکل و تعارض منافع</h3><p>پروفایل حقیقی و حقوقی، ثبت مشاوره و تبدیل آن به موکل، و بررسی تعارض منافع پیش از پذیرش پرونده.</p></article>
+      <article class="card"><div class="ico">س</div><h3>بایگانی اسناد</h3><p>نگه‌داری نسخه‌های PDF و Word هر سند با سابقه نسخه‌ها، ارسال برای بازبینی و تأیید یا برگشت برای اصلاح.</p></article>
+      <article class="card"><div class="ico">ل</div><h3>لایحه و دادخواست</h3><p>قالب‌های موضوعی قابل جست‌وجو، ویرایش در مرورگر و خروجی Word، با مشخصات پرونده در قالب.</p></article>
+      <article class="card"><div class="ico">ح</div><h3>امور مالی</h3><p>قرارداد حق‌الوکاله (مقطوع، درصدی، ساعتی یا ماهانه)، اقساط، دریافت‌ها، تنخواه، هزینه و استرداد، و صورتحساب قابل چاپ.</p></article>
+      <article class="card"><div class="ico">ه</div><h3>ماشین‌حساب هزینه دادرسی</h3><p>محاسبه بر اساس نوع رسیدگی و مرحله، با نمایش فرمول و مأخذ. نرخ‌ها براساس جدول سال ۱۴۰۵ تنظیم شده‌اند.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>گردش کار یک پرونده</h2>
+    <p class="sub">از اولین تماس موکل تا صورتحساب پایانی، در یک مسیر.</p>
+    <div class="steps">
+      <div class="step"><b>مرحله ۱</b>ثبت موکل یا مشاوره و بررسی تعارض منافع.</div>
+      <div class="step"><b>مرحله ۲</b>ساخت پرونده و تعیین اعضای مجاز همان پرونده.</div>
+      <div class="step"><b>مرحله ۳</b>ثبت ابلاغیه، ساخت جلسه و مهلت و پیگیری وظیفه‌ها.</div>
+      <div class="step"><b>مرحله ۴</b>بایگانی اسناد با نسخه‌بندی، بازبینی و خروجی Word.</div>
+      <div class="step"><b>مرحله ۵</b>قرارداد حق‌الوکاله، دریافت اقساط و صورتحساب.</div>
+    </div>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <h2>نقش‌ها و دسترسی</h2>
+    <p class="sub">هر کاربر فقط پرونده‌هایی را می‌بیند که عضو آن‌ها است. مدیر دفتر حساب‌ها و اعضای پرونده را تعیین می‌کند.</p>
+    <div class="roles">
+      <span>مدیر دفتر</span><span>شریک</span><span>وکیل همکار</span><span>کارآموز</span><span>منشی</span><span>حسابدار</span>
+    </div>
+    <p class="note">حسابدار به امور مالی پرونده‌های مجاز دسترسی دارد. یادداشت‌های محرمانه پرونده برای منشی و حسابدار پنهان می‌شوند.</p>
+  </div>
+</section>
+
+<section class="alt" id="library">
+  <div class="wrap calc">
+    <div>
+      <h2>بانک قوانین و منابع حقوقی</h2>
+      <p class="sub">متن قوانین و آرای مرتبط را جست‌وجو و مرور کنید.</p>
+      <ul class="check">
+        <li>جست‌وجو بر اساس عنوان، نام فایل و موضوع</li>
+        <li>نمایش شماره ماده با ارقام فارسی، عربی یا لاتین</li>
+        <li>مادهٔ قبلی و بعدی برای مرور سریع</li>
+        <li>مشاهده متن منبع و صفحه PDF مربوط</li>
+        <li>عنوان قانون و شماره ماده جداگانه نمایش داده می‌شوند</li>
+      </ul>
+      <p class="note">در صورت نبود لایه متنی در فایل PDF، متن ماده ممکن است کامل نباشد و برای آن فایل منبع اصلی نمایش داده می‌شود.</p>
+    </div>
+    <div class="card">
+      <h3>نمونه جست‌وجو</h3>
+      <p>ماده ۱۰ قانون مدنی: «قراردادهای خصوصی نسبت به کسانی که آن‌ها را منعقد نموده‌اند…»</p>
+      <p class="note">متن نمونه برای نمایش نحوه کار است و از متن رسمی قانون بررسی و تأیید شود.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>تعرفه</h2>
+    <p class="sub">تعرفه‌ها هنوز نهایی نشده‌اند. پیش از عرضه عمومی، این بخش به‌روزرسانی می‌شود.</p>
+    <div class="plans">
+      <div class="plan"><h3>آزمایشی <span class="soon">به‌زودی</span></h3><p class="price">دوره آزمایشی برای آشنایی با امکانات</p><p>امکان کار با یک دفتر و سقف محدود عملیات.</p></div>
+      <div class="plan"><h3>ماهانه <span class="soon">به‌زودی</span></h3><p class="price">قیمت پس از نهایی شدن اعلام می‌شود</p><p>پرداخت ماهانه برای دفاتر کوچک و متوسط.</p></div>
+      <div class="plan"><h3>سالانه <span class="soon">به‌زودی</span></h3><p class="price">قیمت پس از نهایی شدن اعلام می‌شود</p><p>پرداخت سالانه با امکان تمدید.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>پرسش‌های متداول</h2>
+    <p class="sub">پاسخ‌ها بر اساس وضعیت فعلی نرم‌افزار است.</p>
+    <details><summary>آیا اطلاعات دفتر من امن است؟</summary><p>رمز عبور با روش هش‌شده ذخیره می‌شود، نشست‌ها محدود به زمان هستند و تمام فعالیت‌های مهم در سابقه ثبت می‌شوند. هر دفتر باید داده‌های خودش را ببیند؛ جداسازی دفترها پیش از عرضه عمومی به‌طور کامل آزمایش می‌شود.</p></details>
+    <details><summary>آیا نرم‌افزار هوش مصنوعی دارد؟</summary><p>قابلیت کمک به نوشتن پیش‌نویس با هوش مصنوعی در حال توسعه است و فعلاً فعال نیست. تا آن زمان تمام کارها بدون هوش مصنوعی انجام می‌شود.</p></details>
+    <details><summary>آیا می‌توانم داده‌های خودم را بگیرم؟</summary><p>بله. خروجی کامل داده دفتر و نسخه پشتیبان در برنامه پیش‌بینی شده است و قبل از عرضه عمومی آزمایش می‌شود.</p></details>
+    <details><summary>آیا نرم‌افزار را باید نصب کنم؟</summary><p>نه. نوبل در مرورگر کار می‌کند. در آینده امکان افزودن آن به صفحه اصلی گوشی یا رایانه هم فراهم می‌شود.</p></details>
+    <details><summary>آیا برای ثبت‌نام باید ایمیل داشته باشم؟</summary><p>بله. کد تأیید به ایمیل ارسال می‌شود تا حساب دفتر شما امن بماند.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2 style="color:#fff">برای دسترسی یا پرسش با ما تماس بگیرید</h2>
+      <p>اگر دفتر حقوقی دارید یا می‌خواهید امکانات را ببینید، پیام بدهید.</p>
+      <!-- ایمیل پشتیبان بعد از فعال‌سازی Cloudflare Email Routing روی iranoble.com -->
+      <a class="btn primary" href="mailto:info@iranoble.com">info@iranoble.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap bar" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div>© ۱۴۰۵ نوبل — iranoble.com</div>
+    <div class="links">
+      <a href="#terms">شرایط استفاده</a>
+      <a href="#privacy">حریم خصوصی</a>
+      <a href="#contact">تماس</a>
+    </div>
+  </div>
+  <div class="wrap" id="terms" style="margin-top:18px;color:var(--muted)">شرایط استفاده <em>— به‌زودی</em></div>
+  <div class="wrap" id="privacy" style="margin-top:6px;color:var(--muted)">حریم خصوصی <em>— به‌زودی</em></div>
+</footer>
+
+</body>
+</html>
