@@ -22,7 +22,7 @@ function draw(pick){
   const words=norm($('q').value).split(/\s+/).filter(Boolean), found={};
   for(const k in rows) found[k]=words.length?rows[k].filter(r=>words.every(w=>r[1].includes(w))):rows[k];
   if(pick&&!found[kind].length) kind=Object.keys(names).find(k=>found[k].length)||kind;
-  for(const b of tabs){b.firstChild.textContent=fa(found[b.dataset.k].length);b.setAttribute('aria-pressed',b.dataset.k===kind)}
+  for(const b of tabs){b.querySelector('b').textContent=fa(found[b.dataset.k].length);b.setAttribute('aria-pressed',b.dataset.k===kind)}
   const list=found[kind], shown=list.slice(0,MAX);
   $('results').replaceChildren(...shown.map(r=>item(r[0],words)));
   $('count').textContent=!list.length?'عنوانی با این عبارت پیدا نشد. واژهٔ کوتاه‌تری بنویسید.'
@@ -36,4 +36,20 @@ for(const b of tabs) b.onclick=()=>{kind=b.dataset.k;draw()};
 $('q').oninput=()=>draw(true);
 $('searchForm').onsubmit=e=>e.preventDefault();
 $('q').value='چک'; draw(true);
+
+const days={'۱۰':['gavel','فردا، ۹:۳۰','رسیدگی شعبهٔ ۱۲ حقوقی','موکل: سامان کریمی'],'۱۱':['bell-ringing','جمعه ۱۱ دی','مهلت تجدیدنظر','مطالبهٔ وجه چک'],
+'۱۲':['chats-circle','شنبه ۱۲ دی، ۱۷:۰۰','جلسه با موکل','بررسی قرارداد اجاره'],'۱۳':['bell-ringing','یکشنبه ۱۳ دی','مهلت رفع نقص','دعوای تخلیه'],'۱۴':['users-three','دوشنبه ۱۴ دی، ۱۰:۰۰','جلسهٔ کارشناسی','ارزیابی ملک']};
+const note=$('dayNote'), dayButtons=[...document.querySelectorAll('.cal button')];
+function pick(b){
+  const [icon,when,title,sub]=days[b.dataset.d];
+  note.querySelector('use').setAttribute('href','#i-'+icon);
+  note.querySelector('span').textContent=when; note.querySelector('b').textContent=title; note.querySelector('i').textContent=sub;
+  for(const x of dayButtons) x.setAttribute('aria-pressed',x===b);
+}
+for(const b of dayButtons) b.onclick=()=>pick(b);
+pick(dayButtons[0]);
+const menu=document.querySelector('.menu');
+menu.onclick=e=>{if(e.target.closest('a')) menu.open=false};
+document.addEventListener('click',e=>{if(!menu.contains(e.target)) menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') menu.open=false});
 }
